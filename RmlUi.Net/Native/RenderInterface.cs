@@ -16,7 +16,13 @@ namespace RmlUiNet.Native
             OnReleaseTexture onReleaseTexture,
             OnEnableScissorRegion onEnableScissorRegion,
             OnSetScissorRegion onSetScissorRegion,
-            OnSetTransform onSetTransform
+            OnSetTransform onSetTransform,
+            OnPushLayer onPushLayer,
+            OnCompositeLayers onCompositeLayers,
+            OnPopLayer onPopLayer,
+            OnSaveLayerAsTexture onSaveLayerAsTexture,
+            OnEnableClipMask onEnableClipMask,
+            OnRenderToClipMask onRenderToClipMask
         );
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -46,7 +52,25 @@ namespace RmlUiNet.Native
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         internal delegate void OnSetTransform(IntPtr transform);
 
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate IntPtr OnPushLayer();
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate void OnCompositeLayers(IntPtr source, IntPtr destination, int blendMode, IntPtr* geometryHandles, int geometryCount);
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate void OnPopLayer();
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate IntPtr OnSaveLayerAsTexture();
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate void OnEnableClipMask(bool enable);
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        internal delegate void OnRenderToClipMask(int operation, IntPtr geometry, Vector2f translation);
+
         [DllImport("RmlUiNative", CallingConvention = CallingConvention.Cdecl, EntryPoint = "rml_RenderInterface_Test")]
-        public static extern IntPtr Test(IntPtr renderInterface);
+        public static extern void Test(IntPtr renderInterface);
     }
 }

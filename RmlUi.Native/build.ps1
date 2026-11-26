@@ -81,8 +81,8 @@ foreach ($t in $Targets) {
     cmake --build $bdir --config $Config --parallel
     if ($LASTEXITCODE -ne 0) { $failed += $t; continue }
 
-    $found = Get-ChildItem -Path $root, $bdir -Recurse -Filter $artifact[$t] -ErrorAction SilentlyContinue |
-             Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $found = Get-ChildItem -Path $bdir -Recurse -Filter $artifact[$t] -ErrorAction SilentlyContinue |
+         Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
     if ($found) {
         Copy-Item $found.FullName $out -Force
